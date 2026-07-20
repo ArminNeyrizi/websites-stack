@@ -1,30 +1,39 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next";
+import "./globals.css";
 
-import "@workspace/ui/globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@workspace/ui/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+export const metadata: Metadata = {
+  metadataBase: new URL("https://stackacademy.ir"),
+  title: {
+    default: "Stack Academy",
+    template: "%s | Stack Academy",
+  },
+  description:
+    "آکادمی تخصصی برنامه‌نویسی؛ آموزش پروژه‌محور فرانت‌اند، بک‌اند، موبایل، DevOps و هوش مصنوعی.",
+  keywords: [
+    "Stack Academy",
+    "Next.js",
+    "NestJS",
+    "React",
+    "Swift",
+    "Flutter",
+    "Programming",
+  ],
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html
-      lang="en"
+      lang="fa"
+      dir="rtl"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-screen bg-background text-foreground antialiased bg-noise">
+        {children}
       </body>
     </html>
-  )
+  );
 }
